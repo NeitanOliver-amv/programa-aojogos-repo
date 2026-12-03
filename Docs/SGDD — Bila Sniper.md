@@ -31,6 +31,7 @@ O jogo começa na **tela inicial de menu**, com uma **animação de fundo** e as
 - **Configurações**
 
 **Áudio:**
+
 - `[Trilha sonora do menu]`
 - *Ao navegar entre as opções:* `[Som de troca de opção]`
 - *Ao confirmar uma opção:* `[Som de confirmação]`
@@ -76,7 +77,7 @@ Após escolher o modo, o jogador acessa:
 
 O cenário básico apresenta:
 
-- **Terreno de areia em 2D, visto de cima**, com uma composição semelhante à superfície de uma mesa de sinuca mas com uma area maior.
+- **Terreno de areia em 2D, visto de cima**, com uma composição semelhante à superfície de uma mesa de sinuca mas com uma area maior que a tela (2400 × 1200).
 - **Pedras espalhadas** pelo terreno.
 - **Pés de pessoas usando chinelos** ao redor do campo.
 
@@ -86,7 +87,7 @@ A partida começa com a **bila do jogador** e as **bilas-alvo** posicionadas de 
 
 ### 2.5. HUD e controles
 
-A interface durante a partida apresenta um **HUD simples**, contendo os elementos relevantes para cada modo:
+A interface durante a partida apresenta um **HUD simples, fixo na tela** (não acompanha a câmera), contendo os elementos relevantes para cada modo:
 
 - **Bila escolhida pelo jogador.**
 - **Indicador de turno:** jogador ou IA, no Clássico Triângulo.
@@ -110,12 +111,22 @@ Os **controles de direção e força do lançamento** aparecem somente durante a
 5. Ao soltar o botão do mouse, a bila é lançada.
 
 **Áudio:**
+
 - `[Som de lançamento]`
 - `[Som de colisão entre bilas]`
 - `[Som de colisão entre bila e pedra ou obstáculo]`
 - `[Trilha sonora da partida]`
 
 *A bila se movimenta com física simples de atrito e colisão, permanecendo no local onde termina o movimento.*
+
+### 2.6. Câmera
+
+O campo é maior que a tela e só uma parte dele aparece por vez, para que a linha de lançamento fique longe do triângulo.
+
+- *A câmera acompanha a bila lançada, de forma suave, até todas pararem.*
+- *A cada troca de vez, ela vai até a bila de quem joga.*
+- *Fora da jogada, o jogador pode olhar em volta arrastando o mouse com o botão direito.*
+- *A câmera nunca mostra o que está fora do campo.*
 
 ---
 
@@ -234,11 +245,11 @@ Quando o objetivo do modo é concluído ou ocorre uma condição de falha, *a pa
 
 A tela apresenta o resultado correspondente ao modo:
 
-| Modo | Resultado exibido |
-|---|---|
+| Modo               | Resultado exibido                    |
+| ------------------ | ------------------------------------ |
 | Clássico Triângulo | Contagem final de bilas conquistadas |
-| Velocidade | Tempo gasto para concluir o objetivo |
-| Tiro ao Alvo | Sequência de acertos consecutivos |
+| Velocidade         | Tempo gasto para concluir o objetivo |
+| Tiro ao Alvo       | Sequência de acertos consecutivos    |
 
 A interface oferece os seguintes botões:
 
@@ -258,6 +269,7 @@ Também devem existir uma **tela de pausa** e uma **tela de comandos**, além de
 A tela de Conquistas será o ponto de partida para essa coleção.
 
 **Na V1:**
+
 - Todas as skins ficam liberadas desde o início.
 - A coleção desbloqueável não será implementada.
 - O sistema de conquistas poderá armazenar o total acumulado de bilas, caso haja tempo disponível.
@@ -287,7 +299,7 @@ A tela de Conquistas será o ponto de partida para essa coleção.
 
 - [ ] **Skins de bila:** quantidade a definir; mínimo de três na V1, todas liberadas.
 - [ ] **Bilas-alvo:** sprites.
-- [ ] **Cenário 1:** terreno de areia em 2D, visto de cima, com pedras e pés usando chinelos ao redor.
+- [ ] **Cenário 1:** terreno de areia em 2D, visto de cima e maior que a tela (2400 × 1200), com pedras e pés usando chinelos ao redor.
 - [ ] **Triângulo riscado no chão.**
 - [ ] **Linha de lançamento.**
 - [ ] **Destaque visual da bila-alvo:** Tiro ao Alvo.
@@ -333,7 +345,7 @@ A tela de Conquistas será o ponto de partida para essa coleção.
 
 #### Câmera, controles e física
 
-- [ ] Câmera 2D fixa, com vista de cima.
+- [ ] Câmera 2D que segue a bila da vez de forma suave, vai até quem joga a cada turno, pode ser arrastada com o botão direito fora da jogada e respeita os limites do campo.
 - [ ] Controle pelo mouse no estilo sinuca: arrastar para trás define direção e força; soltar lança a bila.
 - [ ] Exibição dos controles somente durante a vez do jogador.
 - [ ] Física de movimento, atrito e colisão entre bilas.
@@ -343,7 +355,7 @@ A tela de Conquistas será o ponto de partida para essa coleção.
 
 #### Clássico Triângulo
 
-- [ ] Gerenciamento de turnos entre jogador e IA.
+- [ ] Gerenciador de partida: turnos entre jogador e IA, contagem por jogador e fim da partida.
 - [ ] Disputa de ordem por proximidade da linha, reaproveitando a lógica do modo Distância; quem ultrapassa joga por último.
 - [ ] Sistema de aposta entre 1 e 6 bilas.
 - [ ] Posicionamento das bilas apostadas dentro do triângulo.
@@ -379,7 +391,7 @@ A tela de Conquistas será o ponto de partida para essa coleção.
 #### Sistemas compartilhados
 
 - [ ] Contagem de bilas conquistadas, acertos e tempo; o tempo é utilizado como limite e resultado somente no Velocidade.
-- [ ] HUD dinâmico conforme a família do modo.
+- [ ] HUD dinâmico conforme a família do modo, em camada fixa que não acompanha a câmera.
 - [ ] Tela de resultado com Reiniciar e Voltar ao menu.
 - [ ] Sistema de pausa.
 - [ ] Reprodução e mixagem simples de trilhas, efeitos e sons ambientes.
@@ -406,7 +418,7 @@ A primeira versão prioriza um jogo funcional com três modos selecionáveis, co
 2. Velocidade com cronômetro e limite opcional de jogadas.
 3. Tiro ao Alvo com sequência de acertos.
 4. Seleção de skin e cenário.
-5. Física básica de lançamento, atrito e colisão.
+5. Física básica de lançamento, atrito e colisão, em campo maior que a tela com câmera que acompanha a bila.
 6. HUDs específicos para cada modo.
 7. Telas de menu, seleção, partida e resultado.
 8. Efeitos sonoros, trilhas e som ambiente.
